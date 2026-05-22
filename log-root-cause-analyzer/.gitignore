@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.env
+.venv/
+venv/
+
+# Data
+*.csv.bak
+*.log.bak
+logs/
+data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Node
+node_modules/
+.DS_Store
+
+# Logs
+*.log
+
+# Coverage
+.coverage
+htmlcov/

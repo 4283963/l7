@@ -1,0 +1,36 @@
+# 日志根因分析配置
+
+clickhouse:
+  host: "localhost"
+  port: 9000
+  username: "default"
+  password: ""
+  database: "log_analyzer"
+
+log_parser:
+  similarity_threshold: 0.85
+  min_cluster_size: 3
+  max_templates: 10000
+  use_word2vec: false
+  word2vec_model_path: ""
+  preprocessing:
+    lowercase: true
+    remove_numbers: true
+    remove_special_chars: true
+    replace_uuids: true
+    replace_ips: true
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  websocket_port: 8001
+
+services:
+  - name: "order-service"
+    log_path: "/var/log/order-service/*.log"
+  - name: "payment-service"
+    log_path: "/var/log/payment-service/*.log"
+  - name: "inventory-service"
+    log_path: "/var/log/inventory-service/*.log"
+  - name: "notification-service"
+    log_path: "/var/log/notification-service/*.log"
